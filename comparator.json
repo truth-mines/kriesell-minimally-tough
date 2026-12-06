@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KriesellMinimallyTough.minimally_unit_tough_minDegree_lt",
+    "KriesellMinimallyTough.minimally_unit_tough_minDegree_lt_rat",
+    "KriesellMinimallyTough.not_isMinimallyUnitTough_of_isRegularOfDegree_three",
+    "KriesellMinimallyTough.not_isMinimallyUnitTough_of_isRegularOfDegree_four",
+    "KriesellMinimallyTough.minDegree_eq_two_of_regular_of_isMinimallyUnitTough",
+    "KriesellMinimallyTough.regular_isMinimallyUnitTough_dichotomy"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

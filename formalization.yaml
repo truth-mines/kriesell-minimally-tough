@@ -1,0 +1,256 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Minimum-Degree Bound and Regular-Graph Dichotomy for Minimally 1-Tough Graphs
+  description: >-
+    Standalone Lean 4.35.0 formalization establishing two unconditional results toward
+    Kriesell's Conjecture (2003) that every minimally 1-tough finite simple graph has minimum
+    degree 2. First, directly over Mathlib's SimpleGraph, we prove the universal minimum-degree
+    upper bound 100 * G.minDegree < 33 * |V(G)| + 600 (equivalently delta(G) < (33/100)|V(G)| + 6)
+    for every nonempty minimally unit-tough finite simple graph G (minimally_unit_tough_minDegree_lt
+    and minimally_unit_tough_minDegree_lt_rat), strictly lowering the universal asymptotic slope
+    of Katona, Soltesz, and Varga (Discrete Mathematics 341 (2018), arXiv:1604.02746v2,
+    Theorem 1.7: delta(G) <= |V(G)|/3 + 1) from 1/3 to 33/100 and strictly improving their bound
+    for all |V(G)| > 1500 without girth, claw-free, or forbidden-subgraph restrictions. Second,
+    through a structural atom theorem for regular 1-tough graphs (RegularGraphs.lean), we settle
+    Kriesell's Conjecture for all regular graphs of degree at most 4: no cubic graph and no
+    4-regular graph is minimally unit-tough (not_isMinimallyUnitTough_of_isRegularOfDegree_three,
+    not_isMinimallyUnitTough_of_isRegularOfDegree_four), every minimally unit-tough regular graph
+    of degree at most 4 on at least 3 vertices has minimum degree 2
+    (minDegree_eq_two_of_regular_of_isMinimallyUnitTough), and every minimally unit-tough regular
+    graph on at least 3 vertices either has degree 2 or has degree r >= 5 together with a vertex
+    subset X having 2 < boundaryCard G X < r (regular_isMinimallyUnitTough_dichotomy). Every
+    proof is checked by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero
+    native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).
+    Kriesell's Conjecture remains open in general, including for regular graphs of degree r >= 5.
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C40
+    - 05C07
+    - 05C35
+sources:
+  - title: >-
+      Universal Sub-1/3 Minimum-Degree Bound and Regular-Graph Atom Dichotomy for Minimally
+      1-Tough Graphs
+    type: original-proof
+    authors:
+      - Toru Tanaka
+    relationship: other
+    note: >-
+      Original proofs and self-contained Lean 4.35.0 formalization establishing
+      delta(G) < (33/100)|V(G)| + 6 for all nonempty minimally unit-tough graphs and settling
+      Kriesell's Conjecture for regular graphs of degree at most 4 via an atom-cut dichotomy.
+  - title: "Tough graphs and hamiltonian circuits"
+    type: paper
+    authors:
+      - Václav Chvátal
+    relationship: other
+    note: >-
+      Discrete Mathematics 5 (1973), 215–228 (Elsevier PII DOI recorded in .zenodo.json).
+      Introduces graph toughness.
+  - title: "Properties of minimally t-tough graphs"
+    type: paper
+    id: "doi:10.1016/j.disc.2017.08.033"
+    authors:
+      - Gyula Y. Katona
+      - Dániel Soltész
+      - Kitti Varga
+    relationship: other
+    note: >-
+      Discrete Mathematics 341 (2018), 221–231 (also arXiv:1604.02746v2). Proves the universal
+      upper bound delta(G) <= |V(G)|/3 + 1 for minimally 1-tough graphs (Theorem 1.7) whose
+      asymptotic slope 1/3 is strictly lowered here to 33/100, and states the generalized
+      Kriesell conjecture.
+  - title: "Minimal toughness in special graph classes"
+    type: preprint
+    id: "doi:10.48550/arXiv.1802.00055"
+    authors:
+      - Gyula Y. Katona
+      - Kitti Varga
+    relationship: other
+    note: >-
+      Studies minimally tough graphs in special classes (split, chordal, 2K_2-free) and
+      documents Kriesell's 2003 conjecture.
+  - title: "The minimum degree of minimally t-tough graphs"
+    type: preprint
+    id: "doi:10.48550/arXiv.2207.13025"
+    authors:
+      - Xiaomin Hu
+      - Hui Ma
+      - Weihua Yang
+    relationship: other
+    note: >-
+      Establishes girth-restricted minimum-degree bounds (including (n+6)/4 for girth 4 and
+      floor(n/(g+1)) + g - 1 for girth g >= 5) for minimally 1-tough graphs.
+  - title: "On the minimum degree of minimally t-tough, claw-free graphs"
+    type: preprint
+    id: "doi:10.48550/arXiv.2311.08634"
+    authors:
+      - Hui Ma
+      - Xiaomin Hu
+      - Weihua Yang
+    relationship: other
+    note: >-
+      Studies Kriesell's conjecture and minimum degree bounds in claw-free minimally tough graphs.
+  - title: "Disproof of a conjecture on minimally t-tough graphs"
+    type: paper
+    id: "doi:10.1016/j.disc.2024.113982"
+    authors:
+      - Wei Zheng
+      - Lei Sun
+    relationship: other
+    note: >-
+      Discrete Mathematics 347 (2024), 113982. Constructs 4-regular minimally t-tough
+      counterexamples to the generalized Kriesell conjecture for t > 1, showing why the t = 1
+      4-regular impossibility proved here does not extend to t > 1.
+  - title: "Constructions of minimally t-tough regular graphs"
+    type: preprint
+    id: "doi:10.48550/arXiv.2412.12659"
+    authors:
+      - Kun Cheng
+      - Chengli Li
+      - Feng Liu
+    relationship: other
+    note: >-
+      Constructs 4-regular and 6-regular minimally t-tough graphs with t > 1 and records
+      Kriesell's Conjecture (Conjecture 1.3) as open.
+  - title: "On the existence of minimally tough graphs having large minimum degrees"
+    type: preprint
+    id: "doi:10.48550/arXiv.2505.08131"
+    authors:
+      - Morteza Hasanvand
+    relationship: other
+    note: >-
+      Constructs minimally t-tough graphs with large minimum degree for t > 1 while noting
+      Kriesell's Conjecture (Conjecture 1.2) remains open for t = 1.
+  - title: "On minimally 1-tough (K_1 ∪ P_4)-free graphs"
+    type: preprint
+    id: "doi:10.48550/arXiv.2607.07239"
+    authors:
+      - Shiyu Cao
+      - Jing Chen
+      - Wei Zheng
+    relationship: other
+    note: >-
+      Settles Kriesell's Conjecture for (K_1 union P_4)-free graphs and notes the general
+      conjecture remains open.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all six headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound) and zero
+    native_decide. Both the universal minimum-degree bound delta(G) < (33/100)|V(G)| + 6
+    (Main.lean) and the regular-graph atom theorem, cubic and 4-regular non-existence, and
+    regular dichotomy (RegularGraphs.lean) are proved unconditionally for all finite simple
+    graphs. Kriesell's Conjecture in full generality (and for regular graphs of degree r >= 5)
+    remains open and is not claimed to be settled.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted mathematical proof discovery, exact rational certificate checks for quadratic
+        edge-counting inequalities, Lean 4.35.0 formalization over Mathlib, automated statement
+        fidelity and literature audits, and standalone module-system packaging under human
+        supervision by Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the sub-1/3 cut-density corner eliminations
+    and the regular-graph atom dichotomy, authoring the Lean 4.35.0 proofs over Mathlib, and
+    packaging this standalone Palomar Comparator repository under supervision by Toru Tanaka.
+    Every proof step is verified mechanically by the Lean 4.35.0 kernel.
+fidelity:
+  divergences: >-
+    All definitions in Challenge.lean are stated directly over Mathlib's SimpleGraph,
+    ConnectedComponent, deleteEdges, interedges, IsRegularOfDegree, and minDegree with no
+    hidden hypotheses. Four formalization conventions deserve explicit disclosure:
+    (1) Edge-minimal 1-toughness vs. exact toughness tau(G) = 1: IsMinimallyUnitTough G requires
+    IsUnitTough G together with the condition that deleting any edge e in G.edgeSet destroys
+    IsUnitTough (G.deleteEdges {e}). Katona, Soltesz, and Varga (2018) additionally require exact
+    toughness tau(G) = 1. The two classes coincide on all finite simple graphs except the complete
+    graphs K_0, K_1, K_2, and K_3 (K_0 is vacuous and K_1, K_2, K_3 have tau = infinity yet are
+    edge-minimal 1-tough; for n >= 4 the complete graph K_n remains 1-tough after deleting any
+    edge, and any non-complete graph with tau > 1 cannot lose 1-toughness on deleting a single
+    edge). Consequently, our class strictly contains Katona-Soltesz-Varga's class, and every
+    theorem in Challenge.lean is equivalent under its hypotheses to the classical tau(G) = 1
+    version: [Nonempty V] excludes K_0 in the degree-bound and cubic/4-regular theorems, and
+    3 <= Fintype.card V excludes K_0, K_1, K_2 in minDegree_eq_two_of_regular_of_isMinimallyUnitTough
+    and regular_isMinimallyUnitTough_dichotomy (K_3 is 2-regular with minDegree = 2).
+    (2) Edge-boundary cardinality: boundaryCard G X is defined as (G.interedges X Xᶜ).card, which
+    counts ordered pairs (x, y) with x in X, y not in X, and G.Adj x y; since X and Xᶜ are
+    disjoint, this equals the exact number of undirected edges of G with one endpoint in X and
+    one outside X.
+    (3) Finiteness and Nat.card: compCount uses Nat.card, which is meaningful on finite vertex
+    types; all six theorems in Challenge.lean assume [Fintype V].
+    (4) Comparison with Katona-Soltesz-Varga's n/3 + 1 bound: minimally_unit_tough_minDegree_lt
+    and minimally_unit_tough_minDegree_lt_rat are equivalent integer and rational formulations;
+    the real upper bound (33/100)n + 6 is strictly below n/3 + 1 for all n > 1500, and strictly
+    improves the implied integer upper bound floor(n/3) + 1 at n = 1500 and for all n >= 1800
+    (tying at n in {1501, 1502}).
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated statement-fidelity, literature, and Lean hygiene audit"
+    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka
+    supervised the workflow as responsible author and maintainer. Palomar Comparator checks
+    all six headline theorems listed in comparator.json; Lean 4.35.0 checks all supporting
+    modules in KriesellMinimallyTough/.
+alignment:
+  namespace: KriesellMinimallyTough
+  statements:
+    - source: "Universal minimum-degree bound 100 * delta(G) < 33 * |V(G)| + 600"
+      lean: "KriesellMinimallyTough.minimally_unit_tough_minDegree_lt"
+      module: Challenge
+      status: proved
+      note: >-
+        Integer form of the universal sub-1/3 minimum-degree upper bound for all nonempty
+        minimally unit-tough finite simple graphs.
+    - source: "Universal minimum-degree bound delta(G) < (33/100) * |V(G)| + 6"
+      lean: "KriesellMinimallyTough.minimally_unit_tough_minDegree_lt_rat"
+      module: Challenge
+      status: proved
+      note: >-
+        Rational form directly comparable to Katona-Soltesz-Varga's |V(G)|/3 + 1 bound, strictly
+        improving it for every |V(G)| > 1500.
+    - source: "No cubic graph is minimally 1-tough"
+      lean: "KriesellMinimallyTough.not_isMinimallyUnitTough_of_isRegularOfDegree_three"
+      module: Challenge
+      status: proved
+      note: >-
+        Eliminates all 3-regular graphs on nonempty finite vertex types via the regular-graph
+        atom theorem.
+    - source: "No 4-regular graph is minimally 1-tough"
+      lean: "KriesellMinimallyTough.not_isMinimallyUnitTough_of_isRegularOfDegree_four"
+      module: Challenge
+      status: proved
+      note: >-
+        Eliminates all 4-regular graphs on nonempty finite vertex types by parity of boundary
+        cuts combined with the regular-graph atom theorem.
+    - source: "Kriesell's conjecture for regular graphs of degree at most 4"
+      lean: "KriesellMinimallyTough.minDegree_eq_two_of_regular_of_isMinimallyUnitTough"
+      module: Challenge
+      status: proved
+      note: >-
+        Every minimally unit-tough regular graph of degree r <= 4 on at least 3 vertices has
+        minimum degree 2.
+    - source: "Structural dichotomy for minimally 1-tough regular graphs"
+      lean: "KriesellMinimallyTough.regular_isMinimallyUnitTough_dichotomy"
+      module: Challenge
+      status: proved
+      note: >-
+        Every minimally unit-tough regular graph on at least 3 vertices has degree 2, or has
+        degree r >= 5 and a vertex set X with 2 < boundaryCard G X < r.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

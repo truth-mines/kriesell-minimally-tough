@@ -1,0 +1,74 @@
+{
+  "title": "Minimum-Degree Bound and Regular-Graph Dichotomy for Minimally 1-Tough Graphs (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization establishing two unconditional results toward Kriesell's Conjecture (2003) on minimally 1-tough finite simple graphs directly over Mathlib's SimpleGraph: (1) every nonempty minimally unit-tough graph satisfies delta(G) < (33/100)|V(G)| + 6 (100 * G.minDegree < 33 * |V(G)| + 600), strictly lowering Katona-Soltesz-Varga's universal asymptotic slope 1/3 to 33/100 and improving |V(G)|/3 + 1 for all |V(G)| > 1500 without subclass restrictions; and (2) via an atom theorem for regular 1-tough graphs, no cubic graph and no 4-regular graph is minimally unit-tough, Kriesell's Conjecture holds for all regular graphs of degree at most 4 on at least 3 vertices, and every minimally unit-tough regular graph on at least 3 vertices either has degree 2 or has degree r >= 5 with a vertex subset X satisfying 2 < boundaryCard G X < r. All proofs are verified by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound). Kriesell's Conjecture remains open in general, including for regular graphs of degree r >= 5.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "graph theory",
+    "toughness",
+    "minimally 1-tough graphs",
+    "Kriesell's conjecture",
+    "regular graphs",
+    "minimum degree"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/0012-365x(73)90138-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2017.08.033",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1604.02746",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1802.00055",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2207.13025",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2311.08634",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2024.113982",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2412.12659",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2505.08131",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2607.07239",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

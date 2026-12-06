@@ -1,0 +1,4 @@
+module
+
+public import KriesellMinimallyTough.Main
+public import KriesellMinimallyTough.RegularGraphs
